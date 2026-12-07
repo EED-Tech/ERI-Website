@@ -173,7 +173,6 @@ const about = {
       heading: title('Institute Milestones'),
       entries: [
         { year: '2023', title: 'Founded', body: rich('EED Research Institute is established with a mandate to advance evidence-based research across WASH, energy, climate, and agriculture.') },
-        { year: '2024', title: 'First facility grants', body: rich('First Kawisafi Technical Assistance Facility grants disbursed; 150+ ongoing research initiatives launched across the region.') },
         { year: '2025', title: 'Measuring Progress Toward SDG 7.1.1 — Phase 2', body: rich('With the University of Oxford and Climate Compatible Growth, testing a new data collection tool for measuring electricity access in Kenya, DRC, Senegal and Sierra Leone.') },
         { year: '2025–2026', title: 'Robust and Integrated Planning of Energy Systems (RIPpLES)', body: rich('With Loughborough University, supporting Kenya’s energy planning through decision pathways, county data guidelines and a prototype data platform.') },
         { year: '2025–2026', title: 'Measuring Progress Toward SDG 7.1.1 — Phase 3', body: rich('Extending the Oxford and Climate Compatible Growth study to 25 more sub-Saharan African countries.') },

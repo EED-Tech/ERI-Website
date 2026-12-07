@@ -21,12 +21,6 @@ export const MILESTONES: Milestone[] = [
     body: 'EED Research Institute is established with a mandate to advance evidence-based research across WASH, energy, climate, and agriculture.',
   },
   {
-    group: '2024',
-    period: '2024',
-    title: 'First facility grants',
-    body: 'First Kawisafi Technical Assistance Facility grants disbursed; 150+ ongoing research initiatives launched across the region.',
-  },
-  {
     group: '2025',
     period: 'Jan – Mar 2025',
     title: 'Measuring Progress Toward SDG 7.1.1 — Phase 2',
