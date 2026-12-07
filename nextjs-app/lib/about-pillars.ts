@@ -4,7 +4,7 @@ export const ABOUT_PILLARS = [
     "slug": "wash",
     "title": "Water & Sanitation",
     "badge": "WASH",
-    "stat": "16% Rural water on premises (SSA)",
+    "stat": "16% of rural households have water on premises",
     "image": "/assets/about/wash-pillar.jpg",
     "body": "At ERI, we look beyond infrastructure to the institutions, incentives and relationships that keep services running: tariffs, spare-parts supply chains, clear mandates and community governance. We generate evidence and practical pathways for WASH systems that are inclusive, financially viable and climate-resilient."
   },
