@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import InquiryForm from '@/components/forms/InquiryForm';
-import FallbackImage from '@/components/FallbackImage';
+import FeaturedResearch from '@/components/FeaturedResearch';
 import PartnersSection from '@/components/PartnersSection';
 import TypingHeading from '@/components/TypingHeading';
 import HeroImage from '@/components/HeroImage';
@@ -157,54 +157,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section on-sunk">
-        <div className="container">
-          <div className="section-head" data-rule data-reveal>
-            <h2>Recent flagship studies</h2>
-            <p className="lead">
-              In-depth studies driving sustainable transformation across critical sectors.
-            </p>
-          </div>
-          <div className="grid-2" data-reveal-stagger>
-            <article className="feature-block">
-              <div className="photo-block ratio-16x10">
-                <FallbackImage
-                  src="/assets/research/water-resilience.jpg"
-                  alt="Urban Water Resilience Index 2024"
-                  loading="lazy"
-                />
-                <span className="mark">Water Infrastructure</span>
-              </div>
-              <h3>Urban Water Resilience Index 2024</h3>
-              <p>
-                A comprehensive analysis of water infrastructure stability in rapidly urbanizing
-                regions.
-              </p>
-              <Link href="/portfolio" className="card-link">
-                Learn More &rarr;
-              </Link>
-            </article>
-            <article className="feature-block">
-              <div className="photo-block ratio-16x10">
-                <FallbackImage
-                  src="/assets/research/rural-solar.jpg"
-                  alt="Decentralized Solar for Rural Industry"
-                  loading="lazy"
-                />
-                <span className="mark">Off-Grid Solar</span>
-              </div>
-              <h3>Decentralized Solar for Rural Industry</h3>
-              <p>
-                Evaluating the economic impact of off-grid renewable energy on local manufacturing
-                hubs.
-              </p>
-              <Link href="/portfolio" className="card-link">
-                Learn More &rarr;
-              </Link>
-            </article>
-          </div>
-        </div>
-      </section>
+      <FeaturedResearch />
 
       <section className="section on-paper">
         <div className="container">

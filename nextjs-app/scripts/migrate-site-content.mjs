@@ -12,6 +12,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createMigration, createWriteClient, NotFoundError } from '@prismicio/client';
 import { PILLARS } from '../lib/pillars-data.ts';
 import { TEAM_MEMBERS } from '../lib/team-data.ts';
+import { PUBLICATIONS } from '../lib/mock-content.ts';
 
 const repositoryName = 'eri-website-repo';
 const migration = createMigration();
@@ -101,23 +102,28 @@ const home = {
       ].map(([rowTitle, body, uid]) => ({ title: rowTitle, body: rich(body), button_label: 'Explore →', button_link: internal(uid) })),
     }),
     slice('card_grid', {
-      heading: title('Recent flagship studies'),
-      intro: rich('In-depth studies driving sustainable transformation across critical sectors.'),
+      heading: title('Featured research'),
+      intro: rich('Selected studies and papers from our research portfolio.'),
       columns: 'two', background: 'sunk',
       entries: [
         {
-          title: 'Urban Water Resilience Index 2024',
-          body: rich('A comprehensive analysis of water infrastructure stability in rapidly urbanizing regions.'),
-          image: asset('/assets/research/water-resilience.jpg', 'Urban Water Resilience Index 2024'),
-          label: 'Water Infrastructure', button_label: 'Learn More →', button_link: internal('portfolio'),
+          ...PUBLICATIONS.find((publication) => publication.slug === 'decentralized-safe-water-enterprise-kiosks'),
+          summary: 'An evaluation of six safe water enterprise kiosks in Kenya, examining community access, governance, and local delivery models.',
+          image: '/assets/about/wash-field.jpg', imageAlt: 'Water flowing from a tap into cupped hands', label: 'Safe Water Supply',
         },
         {
-          title: 'Decentralized Solar for Rural Industry',
-          body: rich('Evaluating the economic impact of off-grid renewable energy on local manufacturing hubs.'),
-          image: asset('/assets/research/rural-solar.jpg', 'Decentralized Solar for Rural Industry'),
-          label: 'Off-Grid Solar', button_label: 'Learn More →', button_link: internal('portfolio'),
+          ...PUBLICATIONS.find((publication) => publication.slug === 'kenya-electricity-overcapacity-claim'),
+          summary: 'Why electricity planning in Kenya must account for grid infrastructure, ageing plants, and variable generation when assessing available capacity.',
+          image: '/assets/hero/hero-portfolio-grid.jpg', imageAlt: 'Illustration of electricity transmission lines and a substation', label: 'Energy Policy',
         },
-      ],
+      ].map((publication) => ({
+        title: publication.title,
+        body: rich(publication.summary),
+        image: asset(publication.image, publication.imageAlt),
+        label: publication.label,
+        button_label: `Read on ${publication.publisher}`,
+        button_link: web(publication.url),
+      })),
     }),
     slice('news_list'),
     slice('inquiry', {

@@ -2,6 +2,7 @@ import * as prismic from '@prismicio/client';
 import { PrismicRichText } from '@prismicio/react';
 import Link from 'next/link';
 import FallbackImage from '@/components/FallbackImage';
+import FeaturedResearch from '@/components/FeaturedResearch';
 import HeroImage from '@/components/HeroImage';
 import HeroSlideshow from '@/components/HeroSlideshow';
 import ContactForm from '@/components/forms/ContactForm';
@@ -164,57 +165,8 @@ export default async function SitePage({ doc }: { doc: Content }) {
           {(p.left_body?.length > 0 || p.right_body?.length > 0) && <div className="split" data-reveal><div><Rich field={p.left_body} /></div><div><Rich field={p.right_body} /></div></div>}
         </div></section>;
       case 'card_grid':
-        if (doc.uid === 'home' && ['recent flagship studies', 'recent eri projects'].includes(value(p.heading).toLowerCase())) {
-          return (
-            <section key={key} className="section on-sunk">
-              <div className="container">
-                <div className="section-head" data-rule data-reveal>
-                  <h2>Recent flagship studies</h2>
-                  <p className="lead">
-                    In-depth studies driving sustainable transformation across critical sectors.
-                  </p>
-                </div>
-                <div className="grid-2" data-reveal-stagger>
-                  <article className="feature-block">
-                    <div className="photo-block ratio-16x10">
-                      <FallbackImage
-                        src="/assets/research/water-resilience.jpg"
-                        alt="Urban Water Resilience Index 2024"
-                        loading="lazy"
-                      />
-                      <span className="mark">Water Infrastructure</span>
-                    </div>
-                    <h3>Urban Water Resilience Index 2024</h3>
-                    <p>
-                      A comprehensive analysis of water infrastructure stability in rapidly urbanizing
-                      regions.
-                    </p>
-                    <Link href="/portfolio" className="card-link">
-                      Learn More &rarr;
-                    </Link>
-                  </article>
-                  <article className="feature-block">
-                    <div className="photo-block ratio-16x10">
-                      <FallbackImage
-                        src="/assets/research/rural-solar.jpg"
-                        alt="Decentralized Solar for Rural Industry"
-                        loading="lazy"
-                      />
-                      <span className="mark">Off-Grid Solar</span>
-                    </div>
-                    <h3>Decentralized Solar for Rural Industry</h3>
-                    <p>
-                      Evaluating the economic impact of off-grid renewable energy on local manufacturing
-                      hubs.
-                    </p>
-                    <Link href="/portfolio" className="card-link">
-                      Learn More &rarr;
-                    </Link>
-                  </article>
-                </div>
-              </div>
-            </section>
-          );
+        if (doc.uid === 'home' && ['recent flagship studies', 'recent eri projects', 'featured research'].includes(value(p.heading).toLowerCase())) {
+          return <FeaturedResearch key={key} />;
         }
         return <section key={key} className={`section ${p.background === 'sunk' ? 'on-sunk' : 'on-paper'}`}><div className="container">
           <div className="section-head" data-rule data-reveal><h2>{value(p.heading)}</h2><div className="lead"><Rich field={p.intro} /></div></div>
