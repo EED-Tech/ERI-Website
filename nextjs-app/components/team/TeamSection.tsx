@@ -253,31 +253,32 @@ export default function TeamSection({ members = TEAM_MEMBERS }: { members?: Team
                     </span>
                   </a>
 
-                  <a
-                    className="profile-link profile-link--scholar"
-                    href={activeMember?.scholar || '#'}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    hidden={!activeMember?.scholar}
-                  >
-                    <svg
-                      viewBox="0.6 2.2 22.8 17"
-                      aria-hidden="true"
-                      focusable="false"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.7"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
+                  {activeMember?.scholar && (
+                    <a
+                      className="profile-link profile-link--scholar"
+                      href={activeMember.scholar}
+                      target="_blank"
+                      rel="noopener noreferrer"
                     >
-                      <path d="M12 3.4 1.8 8.6 12 13.8l10.2-5.2L12 3.4Z" />
-                      <path d="M5.6 10.8v4.1c0 1.9 2.87 3.4 6.4 3.4s6.4-1.5 6.4-3.4v-4.1" />
-                      <path d="M21.4 9.2v5" />
-                    </svg>
-                    <span className="visually-hidden">
-                      Google Scholar profile — {activeMember?.name}
-                    </span>
-                  </a>
+                      <svg
+                        viewBox="0.6 2.2 22.8 17"
+                        aria-hidden="true"
+                        focusable="false"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.7"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M12 3.4 1.8 8.6 12 13.8l10.2-5.2L12 3.4Z" />
+                        <path d="M5.6 10.8v4.1c0 1.9 2.87 3.4 6.4 3.4s6.4-1.5 6.4-3.4v-4.1" />
+                        <path d="M21.4 9.2v5" />
+                      </svg>
+                      <span className="visually-hidden">
+                        Google Scholar profile — {activeMember?.name}
+                      </span>
+                    </a>
+                  )}
 
                   <button type="button" className="profile-link" onClick={handleShare}>
                     <svg
