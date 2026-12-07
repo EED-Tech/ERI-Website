@@ -2,7 +2,7 @@
 export const ABOUT_PILLARS = [
   {
     "slug": "wash",
-    "title": "Water & Sanitation",
+    "title": "Water, Sanitation and Hygiene",
     "badge": "WASH",
     "stat": "16% of rural households have water on premises",
     "image": "/assets/about/wash-pillar.jpg",
