@@ -26,7 +26,7 @@ export const ABOUT_PILLARS = [
   },
   {
     "slug": "agriculture",
-    "title": "Agriculture & Food",
+    "title": "Agriculture and Food Security",
     "badge": "Agriculture",
     "stat": "22.3% Hunger in SSA (2024)",
     "image": "/assets/about/agriculture-pillar.jpg",
