@@ -266,7 +266,8 @@ export default async function SitePage({ doc }: { doc: Content }) {
           id,
           initials: item.initials || item.name.split(' ').map((part: string) => part[0]).join('').slice(0, 2),
           name: item.name, role: item.role || '', photo: TEAM_PHOTO_OVERRIDES[id] || imageUrl(item.photo),
-          linkedin: href(item.linkedin, '') || undefined, scholar: href(item.scholar, '') || undefined,
+          linkedin: href(item.linkedin, '') || undefined,
+          scholar: ['abigael-okoko', 'dr-abigael-okoko'].includes(id) ? undefined : href(item.scholar, '') || undefined,
           bio: Array.isArray(item.bio) ? item.bio.filter((node: Content) => node.type === 'paragraph').map((node: Content) => node.text) : [],
           };
         });

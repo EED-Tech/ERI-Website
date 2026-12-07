@@ -63,7 +63,6 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: 'Research Fellow',
     photo: '/assets/team/abigael-okoko-gray.jpg',
     linkedin: 'https://www.linkedin.com/in/abigael-okoko-phd-2279ba59/',
-    scholar: 'https://scholar.google.com/citations?view_op=new_articles&hl=en&imq=Abigael+Okoko',
     bio: [
       'Abigael Okoko is an Environmental Planning and Management professional with over a decade of experience bridging research, policy, and practice to expand energy access and clean cooking solutions across East Africa. Her work is distinguished by a commitment to designing evidence-based energy transitions that are both sustainable and people-centered.',
       'As a Research Fellow at ERI, she leads major research initiatives on energy access and low-carbon transitions, overseeing projects that generate rigorous evidence to guide national and regional energy policy. Prior to joining ERI, she spearheaded the energy domain at the Nuvoni Centre for Innovation Research, where she coordinated field studies on mini-grids and electric cooking in off-grid communities. Her work at Nuvoni produced actionable insights that continue to influence energy programming across East Africa.',
