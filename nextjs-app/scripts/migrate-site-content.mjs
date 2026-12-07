@@ -109,12 +109,12 @@ const home = {
         {
           ...PUBLICATIONS.find((publication) => publication.slug === 'decentralized-safe-water-enterprise-kiosks'),
           summary: 'An evaluation of six safe water enterprise kiosks in Kenya, examining community access, governance, and local delivery models.',
-          image: '/assets/about/wash-field.jpg', imageAlt: 'Water flowing from a tap into cupped hands', label: 'Safe Water Supply',
+          image: '/assets/research/featured-safe-water.webp', imageAlt: 'Hands catching water flowing from an outdoor pipe', label: 'Safe Water Supply',
         },
         {
           ...PUBLICATIONS.find((publication) => publication.slug === 'kenya-electricity-overcapacity-claim'),
           summary: 'Why electricity planning in Kenya must account for grid infrastructure, ageing plants, and variable generation when assessing available capacity.',
-          image: '/assets/hero/hero-portfolio-grid.jpg', imageAlt: 'Illustration of electricity transmission lines and a substation', label: 'Energy Policy',
+          image: '/assets/research/featured-electricity-grid.webp', imageAlt: 'Electricity transmission tower and power lines against a blue sky', label: 'Energy Policy',
         },
       ].map((publication) => ({
         title: publication.title,
