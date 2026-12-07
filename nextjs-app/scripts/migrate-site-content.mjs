@@ -13,6 +13,7 @@ import { createMigration, createWriteClient, NotFoundError } from '@prismicio/cl
 import { PILLARS } from '../lib/pillars-data.ts';
 import { TEAM_MEMBERS } from '../lib/team-data.ts';
 import { PUBLICATIONS } from '../lib/mock-content.ts';
+import { ABOUT_PILLARS } from '../lib/about-pillars.ts';
 
 const repositoryName = 'eri-website-repo';
 const migration = createMigration();
@@ -152,12 +153,11 @@ const about = {
     slice('pillar_cards', {
       heading: title('Four pillars, one interconnected mission'),
       intro: rich('Our core thematic areas bring together empirical research, institutional analysis, and localized action.'),
-      entries: [
-        ['Water & Sanitation', 'WASH', '961M Access Gained', '/assets/about/wash-pillar.jpg', 'According to the 2026 UN SDG 6 Synthesis Report, over 961 million people gained access to safely managed drinking water over the past decade. Our WASH research focuses on water security, sanitation governance, and resilient water systems.', 'wash'],
-        ['Clean Energy', 'Energy', '+19.5% Efficiency', '/assets/about/energy-pillar.jpg', 'Targeting universal energy access, addressing the clean cooking gap across Africa, and driving water-energy nexus efficiency gains across industrial and rural mini-grid systems.', 'energy'],
-        ['Climate Resilience', 'Climate', '18% Water Stress', '/assets/about/climate-pillar.jpg', 'Tracking climate variability across vulnerable landscapes, evaluating transboundary water management, and advancing localized adaptation and climate finance mechanisms.', 'climate'],
-        ['Agriculture & Food', 'Agriculture', '6% Irrigated Farmland', '/assets/about/agriculture-pillar.jpg', 'Empowering smallholders through research on micro-irrigation, water quality monitoring, and sustainable food value chains.', 'agriculture'],
-      ].map(([itemTitle, badge, stat, image, body, uid]) => ({ title: itemTitle, badge, stat, image: asset(image, `${badge} Pillar`), body: rich(body), destination: internal(uid) })),
+      entries: ABOUT_PILLARS.map((pillar) => ({
+        title: pillar.title, badge: pillar.badge, stat: pillar.stat,
+        image: asset(pillar.image, `${pillar.badge} Pillar`),
+        body: rich(pillar.body), destination: internal(pillar.slug),
+      })),
     }),
     slice('work_cards', {
       heading: title('How we work'),

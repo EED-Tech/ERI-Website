@@ -3,6 +3,7 @@ import Link from 'next/link';
 import HeroImage from '@/components/HeroImage';
 import SitePage from '@/components/SitePage';
 import MilestonesTimeline from '@/components/MilestonesTimeline';
+import AboutPillarCards from '@/components/AboutPillarCards';
 import { getPageMetadata, getSitePage } from '@/lib/site-content';
 
 const fallbackMetadata: Metadata = {
@@ -79,92 +80,7 @@ export default async function AboutPage() {
             </p>
           </div>
 
-          <div className="artistic-pillar-grid" data-reveal-stagger>
-            <div className="artistic-pillar-card">
-              <div className="artistic-pillar-media">
-                <img src="/assets/about/wash-pillar.jpg" alt="WASH Pillar" />
-                <span className="media-badge">WASH</span>
-                <span className="stat-chip">961M Access Gained</span>
-              </div>
-              <div className="artistic-pillar-body">
-                <div className="artistic-pillar-head">
-                  <h3>Water &amp; Sanitation</h3>
-                </div>
-                <p>
-                  According to the 2026 UN SDG 6 Synthesis Report, over 961 million people gained
-                  access to safely managed drinking water over the past decade. Our WASH research
-                  focuses on water security, sanitation governance, and building resilient water
-                  systems.
-                </p>
-                <Link href="/what-we-do/wash" className="artistic-pillar-link">
-                  Explore Pillar &rarr;
-                </Link>
-              </div>
-            </div>
-
-            <div className="artistic-pillar-card">
-              <div className="artistic-pillar-media">
-                <img src="/assets/about/energy-pillar.jpg" alt="Energy Pillar" />
-                <span className="media-badge">Energy</span>
-                <span className="stat-chip">+19.5% Efficiency</span>
-              </div>
-              <div className="artistic-pillar-body">
-                <div className="artistic-pillar-head">
-                  <h3>Clean Energy</h3>
-                </div>
-                <p>
-                  Targeting universal energy access (SDG 7), addressing the 900 million gap in
-                  clean cooking access across Africa, and driving water-energy nexus efficiency
-                  gains across industrial and rural mini-grid systems.
-                </p>
-                <Link href="/what-we-do/energy" className="artistic-pillar-link">
-                  Explore Pillar &rarr;
-                </Link>
-              </div>
-            </div>
-
-            <div className="artistic-pillar-card">
-              <div className="artistic-pillar-media">
-                <img src="/assets/about/climate-pillar.jpg" alt="Climate Pillar" />
-                <span className="media-badge">Climate</span>
-                <span className="stat-chip">18% Water Stress</span>
-              </div>
-              <div className="artistic-pillar-body">
-                <div className="artistic-pillar-head">
-                  <h3>Climate Resilience</h3>
-                </div>
-                <p>
-                  Tracking climate variability impacts across vulnerable landscapes, evaluating
-                  transboundary water management (59% coverage), and advancing localized climate
-                  adaptation and climate finance mechanisms.
-                </p>
-                <Link href="/what-we-do/climate" className="artistic-pillar-link">
-                  Explore Pillar &rarr;
-                </Link>
-              </div>
-            </div>
-
-            <div className="artistic-pillar-card">
-              <div className="artistic-pillar-media">
-                <img src="/assets/about/agriculture-pillar.jpg" alt="Agriculture Pillar" />
-                <span className="media-badge">Agriculture</span>
-                <span className="stat-chip">6% Irrigated Farmland</span>
-              </div>
-              <div className="artistic-pillar-body">
-                <div className="artistic-pillar-head">
-                  <h3>Agriculture &amp; Food</h3>
-                </div>
-                <p>
-                  Empowering sub-Saharan Africa&rsquo;s 33 million smallholders where 60% of the
-                  population relies on agriculture. We focus on micro-irrigation, water quality
-                  monitoring, and sustainable food value chains.
-                </p>
-                <Link href="/what-we-do/agriculture" className="artistic-pillar-link">
-                  Explore Pillar &rarr;
-                </Link>
-              </div>
-            </div>
-          </div>
+          <AboutPillarCards />
         </div>
       </section>
 

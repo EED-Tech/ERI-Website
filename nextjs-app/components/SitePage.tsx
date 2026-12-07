@@ -8,6 +8,7 @@ import HeroSlideshow from '@/components/HeroSlideshow';
 import ContactForm from '@/components/forms/ContactForm';
 import InquiryForm from '@/components/forms/InquiryForm';
 import MilestonesTimeline from '@/components/MilestonesTimeline';
+import AboutPillarCards from '@/components/AboutPillarCards';
 import PartnersSection from '@/components/PartnersSection';
 import SocialLinks from '@/components/SocialLinks';
 import TypingHeading from '@/components/TypingHeading';
@@ -200,12 +201,14 @@ export default async function SitePage({ doc }: { doc: Content }) {
       case 'pillar_cards':
         return <section key={key} className="section on-sunk"><div className="container">
           <div className="section-head" data-rule data-reveal><h2>{value(p.heading)}</h2><div className="lead"><Rich field={p.intro} /></div></div>
+          {doc.uid === 'about' ? <AboutPillarCards /> : (
           <div className="artistic-pillar-grid" data-reveal-stagger>{items.map((item, i) => <div className="artistic-pillar-card" key={i}>
             <div className="artistic-pillar-media"><FallbackImage src={imageUrl(item.image)} alt={item.image?.alt || item.title || ''} loading="lazy" />
               {item.badge && <span className="media-badge">{item.badge}</span>}{item.stat && <span className="stat-chip">{item.stat}</span>}</div>
             <div className="artistic-pillar-body"><div className="artistic-pillar-head"><h3>{item.title}</h3></div>
               <Rich field={item.body} /><Link href={href(item.destination)} className="artistic-pillar-link">Explore Pillar →</Link></div>
           </div>)}</div>
+          )}
         </div></section>;
       case 'work_cards':
         return <section key={key} className="section on-paper"><div className="container">
