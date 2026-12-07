@@ -12,6 +12,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { createMigration, createWriteClient, NotFoundError } from '@prismicio/client';
 import { PILLARS } from '../lib/pillars-data.ts';
 import { TEAM_MEMBERS } from '../lib/team-data.ts';
+import { PUBLICATIONS } from '../lib/mock-content.ts';
 
 const repositoryName = 'eri-website-repo';
 const migration = createMigration();
@@ -101,23 +102,28 @@ const home = {
       ].map(([rowTitle, body, uid]) => ({ title: rowTitle, body: rich(body), button_label: 'Explore →', button_link: internal(uid) })),
     }),
     slice('card_grid', {
-      heading: title('Recent ERI projects'),
-      intro: rich('Applied research delivered with our partners across energy and green growth.'),
+      heading: title('Featured research'),
+      intro: rich('Selected studies and papers from our research portfolio.'),
       columns: 'two', background: 'sunk',
       entries: [
         {
-          title: 'Robust and Integrated Planning of Energy Systems',
-          body: rich('Supporting Kenya’s county and national energy planning with decision pathways, data guidelines, and a prototype data platform.'),
-          image: asset('/assets/research/rural-solar.jpg', 'City skyline illustrating national and county energy planning'),
-          label: 'Energy Planning', button_label: 'Learn More →', button_link: internal('about'),
+          ...PUBLICATIONS.find((publication) => publication.slug === 'decentralized-safe-water-enterprise-kiosks'),
+          summary: 'An evaluation of six safe water enterprise kiosks in Kenya, examining community access, governance, and local delivery models.',
+          image: '/assets/research/featured-safe-water.webp', imageAlt: 'Hands catching water flowing from an outdoor pipe', label: 'Safe Water Supply',
         },
         {
-          title: 'In Pursuit of Green Growth',
-          body: rich('Examining how Kenya can manage green technology transfer and grow local innovation through policy papers and roundtables.'),
-          image: asset('/assets/research/water-resilience.jpg', 'Solar panels illustrating green technology innovation'),
-          label: 'Green Technology', button_label: 'Learn More →', button_link: internal('about'),
+          ...PUBLICATIONS.find((publication) => publication.slug === 'kenya-electricity-overcapacity-claim'),
+          summary: 'Why electricity planning in Kenya must account for grid infrastructure, ageing plants, and variable generation when assessing available capacity.',
+          image: '/assets/research/featured-electricity-grid.webp', imageAlt: 'Electricity transmission tower and power lines against a blue sky', label: 'Energy Policy',
         },
-      ],
+      ].map((publication) => ({
+        title: publication.title,
+        body: rich(publication.summary),
+        image: asset(publication.image, publication.imageAlt),
+        label: publication.label,
+        button_label: `Read on ${publication.publisher}`,
+        button_link: web(publication.url),
+      })),
     }),
     slice('news_list'),
     slice('inquiry', {
@@ -132,7 +138,7 @@ const about = {
   metaTitle: 'About Us — EED Research Institute',
   metaDescription: 'EED Research Institute pioneers ecological breakthroughs that inform policy and empower communities.',
   slices: [
-    hero({ eyebrow: 'The Institute', heading: 'Bridging Science and Sustainability.', body: 'The EED Research Institute is dedicated to pioneering ecological breakthroughs that inform policy and empower communities across the globe.', image: '/assets/hero/hero-about-geothermal.jpg' }),
+    hero({ eyebrow: 'The Institute', heading: 'Bridging Science and Sustainability.', body: 'The EED Research Institute is dedicated to pioneering ecological breakthroughs that inform policy and empower communities across the globe.', image: '/assets/hero/hero-about-farm.jpg' }),
     slice('image_link_grid', {
       heading: title('Fieldwork across East and Sub-Saharan Africa'),
       intro: rich('Applied research grounded in the communities and institutions our findings are meant to serve.'),
@@ -167,7 +173,6 @@ const about = {
       heading: title('Institute Milestones'),
       entries: [
         { year: '2023', title: 'Founded', body: rich('EED Research Institute is established with a mandate to advance evidence-based research across WASH, energy, climate, and agriculture.') },
-        { year: '2024', title: 'First facility grants', body: rich('First Kawisafi Technical Assistance Facility grants disbursed; 150+ ongoing research initiatives launched across the region.') },
         { year: '2025', title: 'Measuring Progress Toward SDG 7.1.1 — Phase 2', body: rich('With the University of Oxford and Climate Compatible Growth, testing a new data collection tool for measuring electricity access in Kenya, DRC, Senegal and Sierra Leone.') },
         { year: '2025–2026', title: 'Robust and Integrated Planning of Energy Systems (RIPpLES)', body: rich('With Loughborough University, supporting Kenya’s energy planning through decision pathways, county data guidelines and a prototype data platform.') },
         { year: '2025–2026', title: 'Measuring Progress Toward SDG 7.1.1 — Phase 3', body: rich('Extending the Oxford and Climate Compatible Growth study to 25 more sub-Saharan African countries.') },

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import InquiryForm from '@/components/forms/InquiryForm';
-import FallbackImage from '@/components/FallbackImage';
+import FeaturedResearch from '@/components/FeaturedResearch';
 import PartnersSection from '@/components/PartnersSection';
 import TypingHeading from '@/components/TypingHeading';
 import HeroImage from '@/components/HeroImage';
@@ -157,54 +157,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section on-sunk">
-        <div className="container">
-          <div className="section-head" data-rule data-reveal>
-            <h2>Recent ERI projects</h2>
-            <p className="lead">
-              Applied research delivered with our partners across energy and green growth.
-            </p>
-          </div>
-          <div className="grid-2" data-reveal-stagger>
-            <article className="feature-block">
-              <div className="photo-block ratio-16x10">
-                <FallbackImage
-                  src="/assets/research/rural-solar.jpg"
-                  alt="City skyline illustrating national and county energy planning"
-                  loading="lazy"
-                />
-                <span className="mark">Energy Planning</span>
-              </div>
-              <h3>Robust and Integrated Planning of Energy Systems</h3>
-              <p>
-                Supporting Kenya’s county and national energy planning with decision pathways,
-                data guidelines, and a prototype data platform.
-              </p>
-              <Link href="/about#milestones" className="card-link">
-                Learn More &rarr;
-              </Link>
-            </article>
-            <article className="feature-block">
-              <div className="photo-block ratio-16x10">
-                <FallbackImage
-                  src="/assets/research/water-resilience.jpg"
-                  alt="Solar panels illustrating green technology innovation"
-                  loading="lazy"
-                />
-                <span className="mark">Green Technology</span>
-              </div>
-              <h3>In Pursuit of Green Growth</h3>
-              <p>
-                Examining how Kenya can manage green technology transfer and grow local
-                innovation through policy papers and roundtables.
-              </p>
-              <Link href="/about#milestones" className="card-link">
-                Learn More &rarr;
-              </Link>
-            </article>
-          </div>
-        </div>
-      </section>
+      <FeaturedResearch />
 
       <section className="section on-paper">
         <div className="container">

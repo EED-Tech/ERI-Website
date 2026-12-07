@@ -2,6 +2,7 @@ import * as prismic from '@prismicio/client';
 import { PrismicRichText } from '@prismicio/react';
 import Link from 'next/link';
 import FallbackImage from '@/components/FallbackImage';
+import FeaturedResearch from '@/components/FeaturedResearch';
 import HeroImage from '@/components/HeroImage';
 import HeroSlideshow from '@/components/HeroSlideshow';
 import ContactForm from '@/components/forms/ContactForm';
@@ -77,7 +78,7 @@ const HERO_IMAGE_OVERRIDES: Record<string, string> = {
   team: '/assets/hero/hero-team-gold.jpg',
   'what-we-do': '/assets/hero/hero-whatwedo-ecology.jpg',
   portfolio: '/assets/hero/hero-geothermal-station.jpg',
-  about: '/assets/hero/hero-about-aerial.jpg',
+  about: '/assets/hero/hero-about-farm.jpg',
   news: '/assets/hero/hero-geothermal-station.jpg',
   contact: '/assets/hero/hero-contact-phone.jpg',
 };
@@ -164,24 +165,8 @@ export default async function SitePage({ doc }: { doc: Content }) {
           {(p.left_body?.length > 0 || p.right_body?.length > 0) && <div className="split" data-reveal><div><Rich field={p.left_body} /></div><div><Rich field={p.right_body} /></div></div>}
         </div></section>;
       case 'card_grid':
-        if (doc.uid === 'home' && value(p.heading).toLowerCase() === 'recent flagship studies') {
-          return <section key={key} className="section on-sunk"><div className="container">
-            <div className="section-head" data-rule data-reveal><h2>Recent ERI projects</h2><p className="lead">Applied research delivered with our partners across energy and green growth.</p></div>
-            <div className="grid-2" data-reveal-stagger>
-              <article className="feature-block">
-                <div className="photo-block ratio-16x10"><FallbackImage src="/assets/research/rural-solar.jpg" alt="City skyline illustrating national and county energy planning" loading="lazy" /><span className="mark">Energy Planning</span></div>
-                <h3>Robust and Integrated Planning of Energy Systems</h3>
-                <p>Supporting Kenya’s county and national energy planning with decision pathways, data guidelines, and a prototype data platform.</p>
-                <Link href="/about#milestones" className="card-link">Learn More &rarr;</Link>
-              </article>
-              <article className="feature-block">
-                <div className="photo-block ratio-16x10"><FallbackImage src="/assets/research/water-resilience.jpg" alt="Solar panels illustrating green technology innovation" loading="lazy" /><span className="mark">Green Technology</span></div>
-                <h3>In Pursuit of Green Growth</h3>
-                <p>Examining how Kenya can manage green technology transfer and grow local innovation through policy papers and roundtables.</p>
-                <Link href="/about#milestones" className="card-link">Learn More &rarr;</Link>
-              </article>
-            </div>
-          </div></section>;
+        if (doc.uid === 'home' && ['recent flagship studies', 'recent eri projects', 'featured research'].includes(value(p.heading).toLowerCase())) {
+          return <FeaturedResearch key={key} />;
         }
         return <section key={key} className={`section ${p.background === 'sunk' ? 'on-sunk' : 'on-paper'}`}><div className="container">
           <div className="section-head" data-rule data-reveal><h2>{value(p.heading)}</h2><div className="lead"><Rich field={p.intro} /></div></div>
@@ -281,7 +266,8 @@ export default async function SitePage({ doc }: { doc: Content }) {
           id,
           initials: item.initials || item.name.split(' ').map((part: string) => part[0]).join('').slice(0, 2),
           name: item.name, role: item.role || '', photo: TEAM_PHOTO_OVERRIDES[id] || imageUrl(item.photo),
-          linkedin: href(item.linkedin, '') || undefined, scholar: href(item.scholar, '') || undefined,
+          linkedin: href(item.linkedin, '') || undefined,
+          scholar: ['abigael-okoko', 'dr-abigael-okoko'].includes(id) ? undefined : href(item.scholar, '') || undefined,
           bio: Array.isArray(item.bio) ? item.bio.filter((node: Content) => node.type === 'paragraph').map((node: Content) => node.text) : [],
           };
         });
