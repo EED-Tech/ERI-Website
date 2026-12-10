@@ -35,7 +35,7 @@ export default async function AboutPage() {
       <section className="section-tight on-paper">
         <div className="container">
           <div className="section-head" data-rule data-reveal>
-            <h2>Fieldwork across East and Sub-Saharan Africa</h2>
+            <h2>Fieldwork across Sub-Saharan Africa</h2>
             <p className="lead">
               Applied research grounded in the communities and institutions our findings are
               meant to serve.
