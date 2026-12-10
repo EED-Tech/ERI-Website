@@ -194,6 +194,33 @@ export const BLOG_POSTS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'africa-water-policy-moment',
+    title: 'Africa Water Policy Moment: Converging Programmes, Fragmented Delivery',
+    category: 'WASH',
+    categoryFilter: 'wash',
+    date: 'June 22, 2026',
+    readTime: '',
+    excerpt:
+      'Africa is experiencing one of its most significant water policy moments in decades, with the African Union’s Water Vision 2063 and 2026 declared the Year of Water and Sanitation.',
+    author: '',
+    authorRole: '',
+    leadImageLabel: '',
+    body: [
+      {
+        type: 'lead',
+        text: 'Africa is experiencing one of its most significant water policy moments in decades. In February 2026, African leaders adopted the African Union’s (AU) Water Vision 2063 and Policy, alongside the declaration of 2026 as the Year of Water and Sanitation. This vision recognizes water and sanitation not only as a social service, but also as catalysts for economic growth, food security, and climate resilience, calling on African governments to “position water as a strategic asset for industrialization, agriculture and energy, and an indispensable enabler of primary national development objectives.”',
+      },
+      {
+        type: 'link',
+        label: 'Read the full article on RWSN',
+        url: 'https://rwsn.blog/2026/06/22/from-declarations-to-delivery-the-case-for-integrated-implementation-systems-in-africas-2026-water-agenda/',
+      },
+    ],
+    keyTakeaways: [],
+    sidebarStats: [],
+    references: [],
+  },
 ];
 
 /**
@@ -212,16 +239,6 @@ export const PUBLICATIONS: Publication[] = [
     type: 'Research paper',
     publisher: 'IJISRT',
     url: 'https://www.ijisrt.com/assets/upload/files/IJISRT22AUG918_(1).pdf',
-  },
-  {
-    slug: 'africa-water-policy-moment',
-    title: 'Africa Water Policy Moment: Converging Programmes, Fragmented Delivery',
-    description:
-      'Africa is experiencing one of its most significant water policy moments in decades. In February 2026, African leaders adopted the African Union’s (AU) Water Vision 2063 and Policy, alongside the declaration of 2026 as the Year of Water and Sanitation. This vision recognizes water and sanitation not only as a social service, but also as catalysts for economic growth, food security, and climate resilience, calling on African governments to “position water as a strategic asset for industrialization, agriculture and energy, and an indispensable enabler of primary national development objectives.”',
-    category: 'wash',
-    type: 'Blog post',
-    publisher: 'RWSN',
-    url: 'https://rwsn.blog/2026/06/22/from-declarations-to-delivery-the-case-for-integrated-implementation-systems-in-africas-2026-water-agenda/',
   },
   {
     slug: 'nairobi-motorcycle-transit-comparison-dataset',

@@ -30,9 +30,12 @@ const HIDDEN_POSTS = new Set([
   'wash-governance-in-arid-zones',
 ]);
 
+/** Entries that moved to the blog but may still be published in the Prismic portfolio. */
+const HIDDEN_PUBLICATIONS = new Set(['africa-water-policy-moment']);
+
 /**
- * Articles kept in lib/mock-content.ts take precedence over their Prismic copy,
- * which lacks the figures. Remove an entry there to edit it in Prismic again.
+ * Articles kept in lib/mock-content.ts always show, and take precedence over any
+ * Prismic copy. Remove an entry there to manage it in Prismic again.
  */
 function findLocalPost(slug: string): BlogPost | undefined {
   return BLOG_POSTS.find((post) => post.slug === slug);
@@ -45,12 +48,12 @@ export async function getBlogPosts(): Promise<BlogPostSummary[]> {
   const docs = await client.getAllByType('blog_post', {
     orderings: [{ field: 'my.blog_post.date', direction: 'desc' }],
   });
-  return docs
-    .filter((doc) => !HIDDEN_POSTS.has(doc.uid))
-    .map((doc) => {
-      const local = findLocalPost(doc.uid);
-      return local ? stripBody(local) : toSummary(doc);
-    });
+  const fromPrismic = docs
+    .filter((doc) => !HIDDEN_POSTS.has(doc.uid) && !findLocalPost(doc.uid))
+    .map(toSummary);
+  return [...BLOG_POSTS.map(stripBody), ...fromPrismic].sort(
+    (a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0),
+  );
 }
 
 export async function getBlogPost(slug: string): Promise<BlogPost | null> {
@@ -79,10 +82,11 @@ export async function getPublications(): Promise<PublicationSummary[]> {
     ],
   });
   if (docs.length === 0) return PUBLICATIONS;
-  return docs.map(toPublicationSummary);
+  return docs.filter((doc) => !HIDDEN_PUBLICATIONS.has(doc.uid)).map(toPublicationSummary);
 }
 
 export async function getPublication(slug: string): Promise<Publication | null> {
+  if (HIDDEN_PUBLICATIONS.has(slug)) return null;
   if (!usePrismic) return PUBLICATIONS.find((pub) => pub.slug === slug) ?? null;
 
   const client = createClient();

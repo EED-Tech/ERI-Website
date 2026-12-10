@@ -7,7 +7,8 @@ export type PostBlock =
   | { type: 'blockquote'; text: string }
   | { type: 'callout'; title: string; paragraphs: { term?: string; text: string }[] }
   | { type: 'figure'; caption: string; markLabel: string; imageUrl?: string; imageAlt?: string; imageWidth?: number; imageHeight?: number }
-  | { type: 'signoff'; text: string };
+  | { type: 'signoff'; text: string }
+  | { type: 'link'; label: string; url: string };
 
 export type Reference = { id: number; text: string; url?: string; urlLabel?: string };
 

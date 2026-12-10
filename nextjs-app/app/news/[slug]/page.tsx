@@ -33,22 +33,26 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
           <div className="post-meta">
             <span className="tag">{post.category}</span>
             <span>{post.date}</span>
-            <span>{post.readTime}</span>
+            {post.readTime && <span>{post.readTime}</span>}
           </div>
           <h1>{post.title}</h1>
-          <div className="post-meta">
-            <span>By {post.author}</span>
-            <span>{post.authorRole}</span>
-          </div>
+          {post.author && (
+            <div className="post-meta">
+              <span>By {post.author}</span>
+              <span>{post.authorRole}</span>
+            </div>
+          )}
         </div>
       </section>
 
-      <div className="container">
-        <div className="photo-block ratio-16x9 post-lead-image">
-          {post.imageUrl && <Image src={post.imageUrl} alt={post.imageAlt ?? ''} fill unoptimized loading="eager" fetchPriority="high" sizes="(max-width: 1200px) 100vw, 1200px" />}
-          <span className="mark">{post.leadImageLabel}</span>
+      {(post.imageUrl || post.leadImageLabel) && (
+        <div className="container">
+          <div className="photo-block ratio-16x9 post-lead-image">
+            {post.imageUrl && <Image src={post.imageUrl} alt={post.imageAlt ?? ''} fill unoptimized loading="eager" fetchPriority="high" sizes="(max-width: 1200px) 100vw, 1200px" />}
+            <span className="mark">{post.leadImageLabel}</span>
+          </div>
         </div>
-      </div>
+      )}
 
       <div className="container">
         <div className="post-layout">

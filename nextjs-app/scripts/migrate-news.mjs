@@ -23,6 +23,8 @@ function toRichText(body) {
         return [{ type: 'heading2', text: block.text, spans: [] }];
       case 'blockquote':
         return [paragraph(block.text)];
+      case 'link':
+        return [paragraph(`${block.label}: ${block.url}`)];
       case 'figure':
         return [paragraph(block.caption || block.markLabel)];
       case 'callout':

@@ -70,6 +70,14 @@ export default function PostBody({ body }: { body: PostBlock[] }) {
                 <figcaption>{block.caption}</figcaption>
               </figure>
             );
+          case 'link':
+            return (
+              <p key={i}>
+                <a className="btn btn-outline" href={block.url} rel="noopener noreferrer" target="_blank">
+                  {block.label}
+                </a>
+              </p>
+            );
           case 'signoff':
             return (
               <p className="post-signoff" key={i}>
