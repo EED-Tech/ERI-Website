@@ -205,7 +205,9 @@ export const BLOG_POSTS: BlogPost[] = [
       'Africa is experiencing one of its most significant water policy moments in decades, with the African Union’s Water Vision 2063 and 2026 declared the Year of Water and Sanitation.',
     author: '',
     authorRole: '',
-    leadImageLabel: '',
+    leadImageLabel: 'Public water taps',
+    imageUrl: '/assets/hero/hero-wash-1920.webp',
+    imageAlt: 'Water flowing from a row of brass outdoor taps',
     body: [
       {
         type: 'lead',
