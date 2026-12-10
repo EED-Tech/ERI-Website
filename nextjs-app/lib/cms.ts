@@ -19,6 +19,25 @@ import type {
 
 const usePrismic = Boolean(repositoryName);
 
+/** Placeholder articles still published in Prismic that the site no longer shows. */
+const HIDDEN_POSTS = new Set([
+  'downscaling-climate-models-local-policy',
+  'climate-finance-closing-the-gap',
+  'future-of-solar-energy-east-africa',
+  'groundwater-depletion-arid-basins',
+  'climate-resilient-agriculture-smallholder-farmers',
+  'financing-off-grid-energy-transition',
+  'wash-governance-in-arid-zones',
+]);
+
+/**
+ * Articles kept in lib/mock-content.ts take precedence over their Prismic copy,
+ * which lacks the figures. Remove an entry there to edit it in Prismic again.
+ */
+function findLocalPost(slug: string): BlogPost | undefined {
+  return BLOG_POSTS.find((post) => post.slug === slug);
+}
+
 export async function getBlogPosts(): Promise<BlogPostSummary[]> {
   if (!usePrismic) return BLOG_POSTS.map(stripBody);
 
@@ -26,11 +45,18 @@ export async function getBlogPosts(): Promise<BlogPostSummary[]> {
   const docs = await client.getAllByType('blog_post', {
     orderings: [{ field: 'my.blog_post.date', direction: 'desc' }],
   });
-  return docs.map(toSummary);
+  return docs
+    .filter((doc) => !HIDDEN_POSTS.has(doc.uid))
+    .map((doc) => {
+      const local = findLocalPost(doc.uid);
+      return local ? stripBody(local) : toSummary(doc);
+    });
 }
 
 export async function getBlogPost(slug: string): Promise<BlogPost | null> {
-  if (!usePrismic) return BLOG_POSTS.find((post) => post.slug === slug) ?? null;
+  if (HIDDEN_POSTS.has(slug)) return null;
+  const local = findLocalPost(slug);
+  if (!usePrismic || local) return local ?? null;
 
   const client = createClient();
   try {
@@ -101,23 +127,9 @@ function formatDate(isoDate: string | null): string {
   });
 }
 
-/**
- * Lead images for posts whose Prismic "Hero image" is empty. A Prismic image
- * always wins. The label replaces the post's lead image label, which would
- * otherwise describe the missing original photo.
- */
-const POST_IMAGE_FALLBACKS: Record<string, { src: string; alt: string; label: string }> = {
-  'fueling-change-sierra-leone-cooking-energy-crisis': {
-    src: '/assets/blog/clean-cooking-charcoal-stove.jpg',
-    alt: 'A cooking pot on a charcoal stove outdoors',
-    label: 'Charcoal stove',
-  },
-};
-
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function toSummary(doc: any): BlogPostSummary {
   const data = doc.data;
-  const fallback = data.hero_image?.url ? undefined : POST_IMAGE_FALLBACKS[doc.uid];
   return {
     slug: doc.uid,
     title: asText(data.title),
@@ -127,8 +139,8 @@ function toSummary(doc: any): BlogPostSummary {
     readTime: data.read_time ?? '',
     excerpt: asText(data.excerpt),
     featured: Boolean(data.featured),
-    imageUrl: data.hero_image?.url || fallback?.src,
-    imageAlt: data.hero_image?.alt || fallback?.alt || asText(data.title),
+    imageUrl: data.hero_image?.url || undefined,
+    imageAlt: data.hero_image?.alt || asText(data.title),
   };
 }
 
@@ -139,8 +151,7 @@ function toBlogPost(doc: any): BlogPost {
     ...toSummary(doc),
     author: data.author_name ?? '',
     authorRole: data.author_role ?? '',
-    leadImageLabel: (!data.hero_image?.url && POST_IMAGE_FALLBACKS[doc.uid]?.label)
-      || data.lead_image_label || data.hero_image?.alt || asText(data.title),
+    leadImageLabel: data.lead_image_label || data.hero_image?.alt || asText(data.title),
     body: toBody(data.body ?? []),
     keyTakeaways: (data.key_takeaways ?? [])
       // eslint-disable-next-line @typescript-eslint/no-explicit-any

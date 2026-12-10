@@ -133,7 +133,10 @@ export default async function SitePage({ doc }: { doc: Content }) {
   ]);
 
   return <>{slices.map((slice, index) => {
-    const p = slice.primary || {};
+    const p = { ...(slice.primary || {}) };
+    if (value(p.heading) === 'Fieldwork across East and Sub-Saharan Africa') {
+      p.heading = [{ type: 'heading2', text: 'Fieldwork across Sub-Saharan Africa', spans: [] }];
+    }
     const items: Content[] = p.entries || slice.items || [];
     const key = slice.id || index;
     switch (slice.slice_type) {

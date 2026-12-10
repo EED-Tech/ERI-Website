@@ -41,6 +41,10 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'figure',
         markLabel: 'Figure 1 — Traditional and wire-mesh charcoal pots',
+        imageUrl: '/assets/blog/clean-cooking-fig1-charcoal-pots.png',
+        imageAlt: "A metal coal pot beside a wire-mesh charcoal pot",
+        imageWidth: 923,
+        imageHeight: 455,
         caption: 'Figure 1: Left: Traditional coal pot. Right: Wire-mesh charcoal pot.',
       },
       {
@@ -102,6 +106,10 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'figure',
         markLabel: "Figure 2 — Sierra Leone's 2035 clean cooking targets",
+        imageUrl: '/assets/blog/clean-cooking-fig2-2035-targets.png',
+        imageAlt: "Sierra Leone's 2035 clean cooking targets: wood improved cookstoves 43%, LPG 30%, charcoal improved cookstoves 16%, bioethanol 10%, electricity 1%",
+        imageWidth: 1017,
+        imageHeight: 466,
         caption:
           "Figure 2: Clean cooking targets set out in Sierra Leone's National Clean Cooking Strategy. Wood ICS 43%, LPG 30%, Charcoal ICS 16%, Bioethanol 10%, Electricity 1% — converging on universal access to clean cooking by 2035.",
       },
@@ -112,6 +120,10 @@ export const BLOG_POSTS: BlogPost[] = [
       {
         type: 'figure',
         markLabel: 'Figure 3 — Five key intervention areas',
+        imageUrl: '/assets/blog/clean-cooking-fig3-intervention-areas.png',
+        imageAlt: "Five intervention areas: demand-side subsidies and financing innovations; behaviour change communication; enterprise development and financing; policies, standards and regulatory frameworks; collaboration and coordination",
+        imageWidth: 1750,
+        imageHeight: 764,
         caption: "Figure 3: Strategic intervention areas as envisioned by the Sierra Leone National Clean Cooking Strategy.",
       },
       {
@@ -160,7 +172,12 @@ export const BLOG_POSTS: BlogPost[] = [
         url: 'https://ourworldindata.org/indoor-air-pollution',
         urlLabel: 'ourworldindata.org/indoor-air-pollution',
       },
-      { id: 3, text: 'IEA. (2023). A Vision for Clean Cooking Access for All.' },
+      {
+        id: 3,
+        text: 'IEA. (2023). A Vision for Clean Cooking Access for All.',
+        url: 'https://iea.blob.core.windows.net/assets/f63eebbc-a3df-4542-b2fb-364dd66a2199/AVisionforCleanCookingAccessforAll.pdf',
+        urlLabel: 'iea.org (PDF)',
+      },
       {
         id: 4,
         text: 'World Bank. (Draft report). Sierra Leone: Beyond connections. Energy Access Diagnostic Report Based on The Multi-Tier Framework.',

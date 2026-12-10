@@ -52,6 +52,15 @@ export default function PostBody({ body }: { body: PostBlock[] }) {
               </aside>
             );
           case 'figure':
+            // Images with known dimensions (charts, diagrams) are shown whole, not cropped.
+            if (block.imageUrl && block.imageWidth && block.imageHeight) {
+              return (
+                <figure className="post-figure" data-reveal key={i}>
+                  <Image src={block.imageUrl} alt={block.imageAlt ?? ''} width={block.imageWidth} height={block.imageHeight} unoptimized />
+                  <figcaption>{block.caption}</figcaption>
+                </figure>
+              );
+            }
             return (
               <figure className="post-figure" data-reveal key={i}>
                 <div className="photo-block ratio-16x10">
