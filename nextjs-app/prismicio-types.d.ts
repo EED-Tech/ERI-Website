@@ -338,7 +338,7 @@ interface ResearchPublicationDocumentData {
 	 * - **Tab**: Main
 	 * - **Documentation**: https://prismic.io/docs/fields/select
 	 */
-	category: prismic.SelectField<"energy" | "wash" | "climate" | "agriculture" | "circular_economy">;
+	category: prismic.SelectField<"energy" | "wash" | "climate" | "agriculture" | "cross_cutting">;
 
 	/**
 	 * Type field in *Research Publication*

@@ -237,7 +237,7 @@ export const PUBLICATIONS: Publication[] = [
     title: 'Potential for Circular Economy in Developing Countries: Case Study of Kenya’s E-Waste Sector',
     description:
       'The world produces close to 50 million tonnes of electrical and electronic waste each year. The likelihood of finding either electric or electronic waste in a typical homestead is irrefutable. In Kenya, only about 1% of the total e-waste generated is properly managed. This review sought to establish the state of Kenya’s e-waste sector landscape to inform its potential for circularity. It employed a rapid review approach of documentation on e-waste; policy, strategies, journal papers, and grey literature. Circularity in the e-waste sector is still at a nascent stage with limited players in the space. While the government is cognizant of the challenges in managing e-waste, policy frameworks and preparedness are still nascent. A framework is imperative in not only creating awareness but also establishing the necessary infrastructure to facilitate the collection and management of e-waste. Moreover, government and private sector partnerships will be essential in regulating the e-waste sector, especially with the emerging interest from sector players.',
-    category: 'circular_economy',
+    category: 'cross_cutting',
     type: 'Research paper',
     publisher: 'IJISRT',
     url: 'https://www.ijisrt.com/assets/upload/files/IJISRT22AUG918_(1).pdf',
@@ -281,5 +281,25 @@ export const PUBLICATIONS: Publication[] = [
     type: 'Case study',
     publisher: 'ODI',
     url: 'https://odi.org/en/publications/consistency-case-study-actions-supporting-article-21c-of-the-paris-agreement-in-rwanda/',
+  },
+  {
+    slug: 'appliance-performance-remote-monitoring-beta-testing',
+    title: 'Evaluating Appliance Performance in the Field: Results from Beta Testing of Remote Monitoring Solutions',
+    description:
+      'A CLASP report on beta testing remote monitoring solutions to evaluate how off-grid appliances perform in the field.',
+    category: 'agriculture',
+    type: 'Research paper',
+    publisher: 'CLASP',
+    url: 'https://www.clasp.ngo/wp-content/uploads/2022/02/Evaluating-Appliance-Performance-in-the-Field-Results-from-Beta-Testing-of-Remote-Monitoring-Solutions.pdf',
+  },
+  {
+    slug: 'public-participation-community-engagement-domestic-water-supply',
+    title: 'Public Participation and Community Engagement in Domestic Water Supply Management',
+    description:
+      'A paper produced with the University of Oxford’s REACH programme on public participation and community engagement in managing domestic water supply.',
+    category: 'wash',
+    type: 'Research paper',
+    publisher: 'REACH, University of Oxford',
+    url: 'https://reachwater.uk/wp-content/uploads/2024/11/Public-participation-and-community-engagement-in-domestic-water-supply-management-v9.pdf',
   },
 ];

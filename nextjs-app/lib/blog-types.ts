@@ -37,14 +37,14 @@ export type BlogPost = BlogPostSummary & {
   references: Reference[];
 };
 
-export type PublicationCategory = PillarCategory | 'circular_economy';
+export type PublicationCategory = PillarCategory | 'cross_cutting';
 
 export const PUBLICATION_AREAS: Record<PublicationCategory, string> = {
   energy: 'Energy',
   wash: 'WASH',
   climate: 'Climate Change',
   agriculture: 'Agriculture',
-  circular_economy: 'Circular Economy',
+  cross_cutting: 'Cross-cutting Themes',
 };
 
 /** A portfolio entry: a blurb that points readers to where the work is published. */

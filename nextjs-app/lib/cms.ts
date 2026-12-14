@@ -250,7 +250,8 @@ function toPublicationSummary(doc: any): PublicationSummary {
     slug: doc.uid,
     title: asText(data.title),
     description: asText(data.description),
-    category: (data.category ?? 'energy') as PublicationCategory,
+    // 'circular_economy' is the retired key for Cross-cutting Themes; keep old Prismic documents working.
+    category: (data.category === 'circular_economy' ? 'cross_cutting' : (data.category ?? 'energy')) as PublicationCategory,
     type: data.publication_type ?? '',
     publisher: data.publisher || hostLabel(url),
     url,

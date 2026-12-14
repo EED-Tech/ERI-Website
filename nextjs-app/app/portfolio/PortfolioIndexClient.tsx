@@ -10,7 +10,7 @@ const TABS = [
   { value: 'wash', label: 'WASH' },
   { value: 'climate', label: 'Climate' },
   { value: 'agriculture', label: 'Agriculture' },
-  { value: 'circular_economy', label: 'Circular Economy' },
+  { value: 'cross_cutting', label: 'Cross-cutting Themes' },
 ];
 
 /** Abstracts longer than this get clamped with a "Read full abstract" toggle. */

@@ -80,7 +80,7 @@ const HERO_IMAGE_OVERRIDES: Record<string, string> = {
   'what-we-do': '/assets/hero/hero-whatwedo-ecology.jpg',
   portfolio: '/assets/hero/hero-geothermal-station.jpg',
   about: '/assets/hero/hero-about-farm.jpg',
-  news: '/assets/hero/hero-geothermal-station.jpg',
+  news: '/assets/hero/hero-news-dam.jpg',
   contact: '/assets/hero/hero-contact-phone.jpg',
 };
 
