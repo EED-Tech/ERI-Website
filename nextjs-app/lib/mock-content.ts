@@ -283,6 +283,16 @@ export const PUBLICATIONS: Publication[] = [
     url: 'https://odi.org/en/publications/consistency-case-study-actions-supporting-article-21c-of-the-paris-agreement-in-rwanda/',
   },
   {
+    slug: 'fuel-to-electric-motorcycle-operators-nairobi',
+    title: 'From Fuel to Electric: Mobility Patterns and Perceptions of Commercial Motorcycle Operators in Nairobi, Kenya',
+    description:
+      'A before-and-after field study of commercial motorcycle (boda boda) operators in Nairobi, examining their mobility patterns and perceptions as they moved from fuel-powered to electric motorcycles. By Alois Mbutura, Sarange Manono and Martin Kitetu, published in African Transport Studies.',
+    category: 'energy',
+    type: 'Research paper',
+    publisher: 'ScienceDirect',
+    url: 'https://www.sciencedirect.com/science/article/pii/S2950196226000165',
+  },
+  {
     slug: 'appliance-performance-remote-monitoring-beta-testing',
     title: 'Evaluating Appliance Performance in the Field: Results from Beta Testing of Remote Monitoring Solutions',
     description:
