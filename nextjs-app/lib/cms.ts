@@ -8,7 +8,6 @@ import type {
   PublicationSummary,
   PillarCategory,
   PostBlock,
-  PublicationCategory,
 } from './blog-types';
 
 /**
@@ -29,9 +28,6 @@ const HIDDEN_POSTS = new Set([
   'financing-off-grid-energy-transition',
   'wash-governance-in-arid-zones',
 ]);
-
-/** Entries that moved to the blog but may still be published in the Prismic portfolio. */
-const HIDDEN_PUBLICATIONS = new Set(['africa-water-policy-moment']);
 
 /**
  * Articles kept in lib/mock-content.ts always show, and take precedence over any
@@ -71,36 +67,16 @@ export async function getBlogPost(slug: string): Promise<BlogPost | null> {
   }
 }
 
+/**
+ * Research publications are served from lib/mock-content.ts, not Prismic, so the
+ * portfolio always matches the checked-in list. Prismic copies are ignored.
+ */
 export async function getPublications(): Promise<PublicationSummary[]> {
-  if (!usePrismic) return PUBLICATIONS;
-
-  const client = createClient();
-  const docs = await client.getAllByType('research_publication', {
-    orderings: [
-      { field: 'my.research_publication.publication_date', direction: 'desc' },
-      { field: 'document.first_publication_date', direction: 'asc' },
-    ],
-  });
-  if (docs.length === 0) return PUBLICATIONS;
-  return docs.filter((doc) => !HIDDEN_PUBLICATIONS.has(doc.uid)).map(toPublicationSummary);
+  return PUBLICATIONS;
 }
 
 export async function getPublication(slug: string): Promise<Publication | null> {
-  if (HIDDEN_PUBLICATIONS.has(slug)) return null;
-  if (!usePrismic) return PUBLICATIONS.find((pub) => pub.slug === slug) ?? null;
-
-  const client = createClient();
-  const published = await client.getByType('research_publication', { pageSize: 1 });
-  if (published.results.length === 0) {
-    return PUBLICATIONS.find((publication) => publication.slug === slug) ?? null;
-  }
-  try {
-    const doc = await client.getByUID('research_publication', slug);
-    return toPublication(doc);
-  } catch (error) {
-    if (error instanceof prismic.NotFoundError) return null;
-    throw error;
-  }
+  return PUBLICATIONS.find((publication) => publication.slug === slug) ?? null;
 }
 
 function stripBody(post: BlogPost): BlogPostSummary {
@@ -240,35 +216,4 @@ function toPostBlock(slice: any): PostBlock | null {
     default:
       return null;
   }
-}
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function toPublicationSummary(doc: any): PublicationSummary {
-  const data = doc.data;
-  const url = prismic.asLink(data.document) || undefined;
-  return {
-    slug: doc.uid,
-    title: asText(data.title),
-    description: asText(data.description),
-    // 'circular_economy' is the retired key for Cross-cutting Themes; keep old Prismic documents working.
-    category: (data.category === 'circular_economy' ? 'cross_cutting' : (data.category ?? 'energy')) as PublicationCategory,
-    type: data.publication_type ?? '',
-    publisher: data.publisher || hostLabel(url),
-    url,
-  };
-}
-
-/** "https://www.odi.org/en/..." -> "odi.org", used when no publisher is set. */
-function hostLabel(url: string | undefined): string {
-  if (!url) return '';
-  try {
-    return new URL(url).hostname.replace(/^www\./, '');
-  } catch {
-    return '';
-  }
-}
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-function toPublication(doc: any): Publication {
-  return toPublicationSummary(doc);
 }
