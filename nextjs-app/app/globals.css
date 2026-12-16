@@ -594,6 +594,8 @@ p{ margin:0 0 1em; }
   text-shadow:0 1px 12px rgba(0,0,0,.55);
 }
 .page-head--image .hero-tagline{ text-shadow:0 1px 8px rgba(0,0,0,.55); }
+/* Pillar page hero: tagline sits above the descriptor as a bold gold heading line. */
+.page-head .hero-enter .hero-tagline{ font-style:normal; font-weight:600; font-size:1.3rem; margin:0 0 10px; max-width:none; }
 
 /* Pillar positioning statement, sitting between the headline and the lead.
    Italic and gold so it reads as a stated position rather than body copy. */

@@ -112,6 +112,20 @@ function heroSlides(items: Content[] | undefined) {
   return slides.length ? slides : undefined;
 }
 
+/**
+ * Pillar hero bodies are stored as "Tagline. Lead..." in one paragraph. Split the
+ * tagline off so it can sit above the descriptor in its own accent colour.
+ */
+function splitPillarTagline(uid: string, body: Content): { tagline?: string; body: Content } {
+  const tagline = PILLARS[uid as PillarSlug]?.tagline;
+  const first = Array.isArray(body) ? body[0] : undefined;
+  const text: string | undefined = first?.text;
+  if (!tagline || !text || !text.startsWith(tagline)) return { body };
+  const rest = text.slice(tagline.length).replace(/^[.\s]+/, '');
+  const restBlocks = rest ? [{ ...first, text: rest, spans: [] }, ...body.slice(1)] : body.slice(1);
+  return { tagline, body: restBlocks };
+}
+
 function Rich({ field }: { field: Content }) {
   return Array.isArray(field) && field.length ? <PrismicRichText field={field as prismic.RichTextField} /> : null;
 }
@@ -149,7 +163,13 @@ export default async function SitePage({ doc }: { doc: Content }) {
           })()}
           <div className="container"><div className={p.home_style ? 'hero-grid' : undefined}><div className="hero-enter">
             <h1>{value(p.heading)}</h1>
-            <div className="lead"><Rich field={p.body} /></div>
+            {(() => {
+              const split = p.home_style ? { body: p.body } : splitPillarTagline(doc.uid, p.body);
+              return <>
+                {split.tagline && <p className="hero-tagline">{split.tagline}</p>}
+                <div className="lead"><Rich field={split.body} /></div>
+              </>;
+            })()}
             <Action label={p.button_label} destination={p.button_link} />
           </div>
           {p.home_style && p.metrics?.length > 0 && <aside className="hero-meta">{p.metrics.map((metric: Content, i: number) => <div className="hero-meta-item" key={i}><span className="hero-meta-value" data-count>{metric.value}</span><span className="hero-meta-key">{metric.label}</span></div>)}</aside>}
