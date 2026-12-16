@@ -18,25 +18,10 @@ import type {
 
 const usePrismic = Boolean(repositoryName);
 
-/** Placeholder articles still published in Prismic that the site no longer shows. */
-const HIDDEN_POSTS = new Set([
-  'downscaling-climate-models-local-policy',
-  'climate-finance-closing-the-gap',
-  'future-of-solar-energy-east-africa',
-  'groundwater-depletion-arid-basins',
-  'climate-resilient-agriculture-smallholder-farmers',
-  'financing-off-grid-energy-transition',
-  'wash-governance-in-arid-zones',
-]);
-
 /**
- * Articles kept in lib/mock-content.ts always show, and take precedence over any
- * Prismic copy. Remove an entry there to manage it in Prismic again.
+ * Blog posts are managed in Prismic. The articles in lib/mock-content.ts are only a
+ * fallback, shown while no blog post is published in Prismic.
  */
-function findLocalPost(slug: string): BlogPost | undefined {
-  return BLOG_POSTS.find((post) => post.slug === slug);
-}
-
 export async function getBlogPosts(): Promise<BlogPostSummary[]> {
   if (!usePrismic) return BLOG_POSTS.map(stripBody);
 
@@ -44,25 +29,23 @@ export async function getBlogPosts(): Promise<BlogPostSummary[]> {
   const docs = await client.getAllByType('blog_post', {
     orderings: [{ field: 'my.blog_post.date', direction: 'desc' }],
   });
-  const fromPrismic = docs
-    .filter((doc) => !HIDDEN_POSTS.has(doc.uid) && !findLocalPost(doc.uid))
-    .map(toSummary);
-  return [...BLOG_POSTS.map(stripBody), ...fromPrismic].sort(
-    (a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0),
-  );
+  if (docs.length === 0) return BLOG_POSTS.map(stripBody);
+  return docs.map(toSummary);
 }
 
 export async function getBlogPost(slug: string): Promise<BlogPost | null> {
-  if (HIDDEN_POSTS.has(slug)) return null;
-  const local = findLocalPost(slug);
-  if (!usePrismic || local) return local ?? null;
+  const fallback = BLOG_POSTS.find((post) => post.slug === slug) ?? null;
+  if (!usePrismic) return fallback;
 
   const client = createClient();
   try {
     const doc = await client.getByUID('blog_post', slug);
     return toBlogPost(doc);
   } catch (error) {
-    if (error instanceof prismic.NotFoundError) return null;
+    if (error instanceof prismic.NotFoundError) {
+      const published = await client.getByType('blog_post', { pageSize: 1 });
+      return published.results.length === 0 ? fallback : null;
+    }
     throw error;
   }
 }
