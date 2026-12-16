@@ -114,12 +114,12 @@ export const PILLARS: Record<PillarSlug, PillarContent> = {
     breadcrumbCurrent: 'Energy',
     h1: 'Energy Access and Transitions',
     tagline: "Powering Africa's Economic Growth",
-    lead: 'Research on how households and enterprises actually get energy, what it costs them, and which financing and policy arrangements move a transition from ambition to delivery.',
+    lead: 'Research on how power reaches households, industries and enterprises, what it costs, and which financing, market and policy arrangements turn Africa’s energy ambition into economic growth.',
     whyMattersLead:
       'Energy is the input on which industrialisation, health services and modern livelihoods depend. Across much of Africa it is neither reliable nor clean.',
     leftParagraphs: [
       'Sustainable Development Goal 7 aims to ensure access to affordable, reliable and modern energy services for all by 2030. In Africa, 900 million people still lack access to clean cooking solutions and about 600 million do not have access to reliable electricity. Concurrently, the 2026 UN SDG 6 Synthesis Report highlights that global water-use efficiency across energy and economic sectors grew by 19.5% between 2015 and 2022, underscoring the deep link between water management and sustainable energy systems.',
-      'Cooking is the part of the problem most often treated as a household matter rather than a development priority, and it carries the heaviest health burden. Incomplete combustion of solid biomass in traditional stoves drives indoor air pollution, which is a leading cause of premature death in several of the countries where we work.',
+      'Energy is both a household and an economic input. Reliable power decides whether factories run, clinics keep vaccines cold and enterprises can add value locally. Clean cooking is one of the most visible gaps within that, and carries the heaviest health burden: incomplete combustion of solid biomass in traditional stoves drives indoor air pollution, a leading cause of premature death in several of the countries where we work.',
     ],
     rightParagraphs: [
       'The transition will not be a single leap to modern fuels. Improved biomass solutions are an interim step that large numbers of households will occupy for years, which makes a multi-fuel framing more useful than a binary one — a point our published work on Sierra Leone’s clean cooking strategy develops in detail.',
@@ -130,7 +130,7 @@ export const PILLARS: Record<PillarSlug, PillarContent> = {
       { value: '600m', label: 'Without reliable electricity in Africa (SDG 7)' },
       { value: '+19.5%', label: 'Global water-use efficiency gain in economic sectors (SDG 6.4)' },
     ],
-    focusLead: 'Five competencies within this thematic area.',
+    focusLead: 'Six competencies within this thematic area.',
     focusAreas: [
       {
         title: 'Systems Modeling, Digitalization & Foresight',
@@ -154,8 +154,13 @@ export const PILLARS: Record<PillarSlug, PillarContent> = {
       },
       {
         title: 'Just Transition Governance & Socio-Economic Policy',
-        body: 'The distributional consequences of transition — employment, livelihoods and the governance needed to manage them.',
+        body: 'Managing the distributional effects of transition (jobs, livelihoods, affordability and community benefit) through governance that makes energy a driver of inclusive growth.',
         meta: 'Just transition',
+      },
+      {
+        title: 'Powering Industry & Economic Transformation',
+        body: 'Reliable, affordable energy for manufacturing, agro-processing and value addition, and the productive use of energy that turns access into growth.',
+        meta: 'Productive use',
       },
     ],
     approachLead: 'Our energy work combines household evidence, market assessment and financial analysis.',
