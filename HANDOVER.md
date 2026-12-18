@@ -126,3 +126,121 @@ This changed recently, and parts of the README now describe the old setup
 - [ ] Do a trivial deploy end to end, then check all the sites on the Droplet respond
 - [ ] Confirm the Prismic preview and webhook (open item 2)
 - [ ] Agree priorities for the open items with the client
+
+## 8. How to create and edit content
+
+Prismic dashboard: https://eri-website-repo.prismic.io (sign in with an
+account that has access to `eri-website-repo`). Changes appear on the site
+within about 60 seconds of publishing, or straight away once the webhook is
+set up (open item 2).
+
+**Quick guide: what do you want to change?**
+
+| I want to change… | Do this |
+| --- | --- |
+| Text, images or sections on an existing page | Edit its Website Page in Prismic (8.1) |
+| A new blog post | Prismic Blog Post (8.2), or in code (8.3) |
+| A research portfolio entry | Code only (8.4) |
+| The team | Code only (8.5) |
+| Menu, logos or footer | Site Settings in Prismic (8.6) |
+| A brand new URL such as `/careers` | Needs a developer (8.7) |
+
+### 8.1 Edit or create a page in Prismic
+
+Only these routes can be edited in Prismic: `/`, `/about`, `/what-we-do`,
+`/what-we-do/wash`, `/energy`, `/climate`, `/agriculture`, `/team`,
+`/contact`, `/news`, `/portfolio`. The page's **Page key (UID)** decides
+which route it controls (README › Content management has the table).
+
+1. In Prismic, open **Website Page** and either open the existing document
+   for that route or choose **Create new** and set the Page key to the
+   route's UID (for example `about`).
+2. Add, reorder and fill in sections. Available sections: Hero, Text and
+   image, Text columns, Card grid, Image link grid, Link list, Work cards,
+   Pillar cards, Pillar accordion, Stats, Quote, Timeline, Team, Call to
+   action, Contact, Inquiry, News list and Publication list.
+3. Use **Preview** to check it on the real site before publishing.
+4. Click **Publish**.
+
+Watch out:
+
+- **A published page replaces the whole route.** Build and preview every
+  section before you publish, because the built-in version of the page is
+  no longer shown.
+- On `/news` and `/portfolio`, keep the News list or Publication list
+  section, or the list disappears.
+- To go back to the built-in page, **unpublish** the Prismic page.
+- Banner images can be overridden in code for About, Team and Portfolio
+  (`HERO_IMAGE_OVERRIDES` in `components/SitePage.tsx`). Changing the
+  banner in Prismic does nothing on those pages until an entry is removed
+  there.
+- The homepage hero slideshow takes full-size images in **Home hero
+  slideshow**. Prismic resizes them.
+
+### 8.2 Create or edit a blog post in Prismic
+
+1. Open **Blog Post** and choose **Create new** (or open an existing post).
+2. Fill in: Title, **UID** (the URL slug: lowercase words joined with
+   hyphens, which becomes `/news/<uid>`), Excerpt, Category (the label
+   shown), **Category filter** (`energy`, `wash`, `climate` or
+   `agriculture`, which decides the filter tab), Publish date, Read time,
+   Author name and role, Hero image, Body, Key takeaways, Sidebar stats and
+   References. Tick **Featured** for the lead story.
+3. Preview, then **Publish**. It appears on `/news`.
+
+Watch out:
+
+- If a code post (8.3) has the same slug, the code post wins and the Prismic
+  one is ignored.
+- Slugs listed in `HIDDEN_POSTS` in `lib/cms.ts` are hidden. Do not reuse
+  them.
+- To remove a post, unpublish it in Prismic.
+
+### 8.3 Add or edit a blog post in code
+
+1. In `nextjs-app/lib/mock-content.ts`, add an object to `BLOG_POSTS` (copy
+   an existing one). Required fields include `slug`, `title`, `category`,
+   `categoryFilter`, `date`, `readTime`, `excerpt`, `author`, `authorRole`,
+   `leadImageLabel`, `body`, `keyTakeaways`, `sidebarStats` and
+   `references`.
+2. The `body` is a list of blocks. Types: `lead`, `paragraph`, `heading`,
+   `blockquote`, `callout`, `figure`, `signoff` and `link`.
+3. Put images in `nextjs-app/public/assets/blog/` and refer to them as
+   `/assets/blog/<file>`.
+4. Run `npx tsc --noEmit && npm run lint`, commit, and deploy (README ›
+   Deployment). Edit an existing post by changing its entry the same way.
+
+### 8.4 Add or edit a research portfolio entry
+
+Edit `PUBLICATIONS` in `nextjs-app/lib/mock-content.ts`. Each entry has
+`slug`, `title`, `description`, `category` (`energy`, `wash`, `climate`,
+`agriculture` or `cross_cutting`), `type` (for example "Research paper"),
+`publisher` and `url`, the link to where the work is published. Commit and
+deploy. Entries added in Prismic are ignored.
+
+### 8.5 Add or edit a team member
+
+Edit `TEAM_MEMBERS` in `nextjs-app/lib/team-data.ts` (`id`, `initials`,
+`name`, `role`, `photo`, optional `linkedin`, `scholar` and `bio` as a list
+of paragraphs). Put the photo in `nextjs-app/public/assets/team/`. Commit and
+deploy. If the Team page is published in Prismic, its Team section may be
+configured there, so check that page too.
+
+### 8.6 Menu, logos and footer
+
+Open **Site Settings** in Prismic. It controls the logos, main navigation,
+What We Do submenu, header button, footer links and the copyright line.
+Publish it to apply.
+
+### 8.7 Add a brand new URL
+
+Prismic can only fill the routes in 8.1. A new URL needs a developer to add
+`nextjs-app/app/<route>/page.tsx`. Copy `app/team/page.tsx`: it calls
+`getSitePage('<uid>')` and renders `<SitePage>`. Then create a Website Page
+with that UID in Prismic, add the link to Site Settings, and deploy.
+
+### 8.8 After any code change
+
+Content in code only goes live after a deploy: commit to a branch, merge to
+`main`, then follow README › Deployment on the server. Keep Prismic-only
+edits separate: they need no deploy.
